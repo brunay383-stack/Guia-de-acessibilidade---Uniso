@@ -61,9 +61,22 @@ summary{font-weight:700;cursor:pointer}
 footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem 0}
 .hidden{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.toolbar .status{color:#fff;flex:1 1 100%;margin:0}
+.reading{background:#fff1a8;color:#000;box-shadow:0 0 0 .25rem #fff1a8;border-radius:.2rem}
+.reading a{color:#00305f}
+body.contrast .reading{background:#ff0;box-shadow:0 0 0 .25rem #ff0}
+body.contrast .reading,body.contrast .reading *{color:#000}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brand);color:#fff;border-top:4px solid var(--brand2);padding:.6rem 3% calc(.6rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+.player-inner{width:min(1160px,100%);margin:auto}
+.player-msg{margin:0 0 .5rem;font-size:.9rem;line-height:1.35;max-width:none;min-height:1.2em}
+.player-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.player button{background:#fff;color:#123b5d;border-color:#fff;padding:.4rem .25rem;font-size:.9rem;min-width:0;min-height:48px}
+body.contrast .player{background:#000;border-top-color:#fff}
+body.contrast .player button{background:#000;color:#fff;border-color:#fff}
+body.reading-on{padding-bottom:8rem}
 @media(max-width:650px){.header-inner{padding:1rem 0}.toolbar button{flex:1 1 42%}nav ul{gap:.35rem .65rem}.chapter{padding:.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-@media print{header{background:#fff;color:#000;border:0}nav,.toolbar,.searchbox,footer .toplink{display:none!important}body{font-size:12pt;color:#000;background:#fff}.chapter{break-inside:avoid;border:0;padding:0}}
+@media print{header{background:#fff;color:#000;border:0}nav,.toolbar,.searchbox,footer .toplink,.player{display:none!important}body{font-size:12pt;color:#000;background:#fff}.chapter{break-inside:avoid;border:0;padding:0}}
 </style>
 </head>
 <body>
@@ -83,10 +96,7 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
    <button type="button" id="fontDown" aria-label="Diminuir tamanho do texto">A− Texto</button>
    <button type="button" id="fontUp" aria-label="Aumentar tamanho do texto">A+ Texto</button>
    <button type="button" id="contrast" aria-pressed="false">Ativar alto contraste</button>
-   <button type="button" id="read">Iniciar leitura</button>
-   <button type="button" id="pauseRead" disabled>Pausar leitura</button>
-   <button type="button" id="resumeRead" disabled>Retomar leitura</button>
-   <button type="button" id="stopRead" disabled>Parar leitura</button>
+   <button type="button" id="read">Ler página em voz alta</button>
    <span id="readStatus" class="status" role="status" aria-live="polite">Leitura não iniciada.</span>
   </div>
  </div>
@@ -232,6 +242,17 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
  <div class="callout"><h2>Encerramento</h2><p><strong>A universidade também é um espaço de todos!</strong> Uma universidade acessível reconhece diferenças, respeita direitos e busca oferecer condições para que todos participem da vida acadêmica.</p><p>Curso de Terapia Ocupacional — Universidade de Sorocaba (UNISO) · Projeto Integrador · 2026.</p></div>
 </main>
 <footer><div class="container"><p><strong>Acessibilidade se constrói com informação, respeito e participação.</strong></p><p><a class="toplink" href="#conteudo">Voltar ao início do conteúdo</a></p><p class="small">Portal demonstrativo em arquivo HTML único. Compatibilidade e recursos variam conforme navegador, sistema operacional e tecnologias assistivas instaladas.</p></div></footer>
+<div class="player" id="player" role="region" aria-label="Controles de leitura em voz alta" hidden>
+ <div class="player-inner">
+  <p class="player-msg" id="playerMsg" aria-hidden="true"></p>
+  <div class="player-btns">
+   <button type="button" id="prevRead"><span aria-hidden="true">◀ </span>Anterior</button>
+   <button type="button" id="toggleRead">Pausar</button>
+   <button type="button" id="nextRead">Próximo<span aria-hidden="true"> ▶</span></button>
+   <button type="button" id="stopRead">Parar</button>
+  </div>
+ </div>
+</div>
 <script>
 (()=> {
  const root=document.documentElement, body=document.body;
@@ -242,93 +263,208 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
  document.getElementById('fontDown').addEventListener('click',()=>{size=Math.max(14,size-2);root.style.setProperty('--base',size+'px');announce('Tamanho do texto: '+size+' pixels.')});
  const contrast=document.getElementById('contrast');
  contrast.addEventListener('click',()=>{const on=body.classList.toggle('contrast');contrast.setAttribute('aria-pressed',String(on));contrast.textContent=on?'Desativar alto contraste':'Ativar alto contraste';announce(on?'Alto contraste ativado.':'Alto contraste desativado.')});
+ /* ===== Leitura em voz alta =====
+    Não usa pause()/resume() do navegador (não funcionam de forma confiável em
+    Android e iPhone). "Pausar" interrompe a fala e guarda a posição; "Retomar"
+    volta a falar a partir do trecho em que parou. */
+ const synth=('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined')?window.speechSynthesis:null;
  const read=document.getElementById('read');
- const pauseRead=document.getElementById('pauseRead');
- const resumeRead=document.getElementById('resumeRead');
- const stop=document.getElementById('stopRead');
+ const player=document.getElementById('player');
+ const playerMsg=document.getElementById('playerMsg');
+ const toggleBtn=document.getElementById('toggleRead');
+ const prevBtn=document.getElementById('prevRead');
+ const nextBtn=document.getElementById('nextRead');
+ const stopBtn=document.getElementById('stopRead');
  const readStatus=document.getElementById('readStatus');
- let speechChunks=[];
- let speechIndex=0;
- let speechRun=0;
- let speechState='idle';
- function updateSpeechControls(message){
-  read.textContent=speechState==='idle'?'Iniciar leitura':'Reiniciar leitura';
-  read.setAttribute('aria-pressed',String(speechState==='speaking'));
-  pauseRead.disabled=speechState!=='speaking';
-  resumeRead.disabled=speechState!=='paused';
-  stop.disabled=speechState==='idle';
-  if(message) readStatus.textContent=message;
+ let items=[],blocks=[],blockStarts=[];
+ let idx=0,run=0,state='idle',voice=null,current=null,active=null; // state: idle | speaking | paused
+
+ function setStatus(msg){readStatus.textContent=msg;playerMsg.textContent=msg}
+ function pickVoice(){
+  if(!synth) return;
+  const list=synth.getVoices()||[];
+  const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
+  let found=null;
+  for(let i=0;i<list.length&&!found;i++){if(norm(list[i])==='pt-br') found=list[i]}
+  for(let i=0;i<list.length&&!found;i++){if(norm(list[i]).indexOf('pt')===0) found=list[i]}
+  voice=found;
  }
- function makeSpeechChunks(text){
-  const paragraphs=text.split(/\n+/).map(t=>t.trim()).filter(Boolean);
-  const chunks=[];
-  for(const paragraph of paragraphs){
-   let remaining=paragraph;
-   while(remaining.length>220){
-    let cut=remaining.lastIndexOf(' ',220);
-    if(cut<100) cut=220;
-    chunks.push(remaining.slice(0,cut).trim());
-    remaining=remaining.slice(cut).trim();
+ if(synth){
+  pickVoice();
+  if(synth.addEventListener) synth.addEventListener('voiceschanged',pickVoice); else synth.onvoiceschanged=pickVoice;
+ }
+
+ function cleanText(t){
+  return String(t||'').replace(/\s+/g,' ').replace(/n[º°]\s*/gi,'número ').trim();
+ }
+ function splitSentences(t){
+  const out=[];let start=0;
+  for(let i=0;i<t.length;i++){
+   const c=t.charAt(i);
+   if((c==='.'||c==='!'||c==='?')&&(i===t.length-1||/\s/.test(t.charAt(i+1)))){
+    out.push(t.slice(start,i+1).trim());start=i+1;
    }
-   if(remaining) chunks.push(remaining);
   }
+  if(start<t.length){const r=t.slice(start).trim();if(r) out.push(r)}
+  return out.filter(Boolean);
+ }
+ function makeChunks(text){
+  const MAX=200,chunks=[];let buf='';
+  splitSentences(text).forEach(sentence=>{
+   let rest=sentence;
+   while(rest.length>MAX){
+    if(buf){chunks.push(buf);buf=''}
+    let cut=rest.lastIndexOf(' ',MAX);
+    if(cut<80) cut=MAX;
+    chunks.push(rest.slice(0,cut).trim());
+    rest=rest.slice(cut).trim();
+   }
+   if(!rest) return;
+   if(buf&&(buf+' '+rest).length>MAX){chunks.push(buf);buf=rest}
+   else buf=buf?buf+' '+rest:rest;
+  });
+  if(buf) chunks.push(buf);
   return chunks;
  }
- function speakNext(run){
-  if(run!==speechRun || speechState!=='speaking') return;
-  if(speechIndex>=speechChunks.length){
-   speechState='idle';speechIndex=0;speechChunks=[];
-   updateSpeechControls('Leitura concluída.');return;
-  }
-  const utterance=new SpeechSynthesisUtterance(speechChunks[speechIndex]);
-  utterance.lang='pt-BR';utterance.rate=0.95;
-  utterance.onend=()=>{
-   if(run!==speechRun || speechState!=='speaking') return;
-   speechIndex++;speakNext(run);
-  };
-  utterance.onerror=(event)=>{
-   if(run!==speechRun) return;
-   if(event.error==='canceled' || event.error==='interrupted') return;
-   speechState='idle';updateSpeechControls('Não foi possível continuar a leitura. Você pode iniciar novamente.');
-  };
-  window.speechSynthesis.speak(utterance);
+ function buildItems(){
+  items=[];blocks=[];blockStarts=[];
+  const nodes=document.querySelectorAll('main h2, main h3, main p, main li, main summary');
+  Array.prototype.forEach.call(nodes,el=>{
+   if(el.closest('.hidden,.status,.searchbox')) return;
+   const text=cleanText(el.textContent);
+   if(!text) return;
+   const b=blocks.length;
+   blocks.push(el);blockStarts.push(items.length);
+   makeChunks(text).forEach(t=>items.push({el:el,text:t,block:b}));
+  });
  }
- read.addEventListener('click',()=>{
-  if(!('speechSynthesis' in window)){
-   readStatus.textContent='Leitura em voz alta não é suportada neste navegador. Use um leitor de tela do dispositivo.';return;
-  }
-  speechRun++;window.speechSynthesis.cancel();
-  speechChunks=makeSpeechChunks(document.querySelector('main').innerText);
-  speechIndex=0;speechState='speaking';updateSpeechControls('Leitura iniciada.');speakNext(speechRun);
- });
- pauseRead.addEventListener('click',()=>{
-  if(speechState!=='speaking') return;
-  window.speechSynthesis.pause();speechState='paused';updateSpeechControls('Leitura pausada.');
- });
- resumeRead.addEventListener('click',()=>{
-  if(speechState!=='paused') return;
-  speechState='speaking';
-  updateSpeechControls('Leitura retomada.');
-  // No Android/Samsung, resume() pode não reiniciar a fala pausada.
-  // Reinicia o trecho atual para evitar que o botão não faça nada.
-  if(/Android/i.test(navigator.userAgent)){
-   speechRun++;
-   const run=speechRun;
-   window.speechSynthesis.cancel();
-   setTimeout(()=>speakNext(run),120);
+
+ function mark(el,force){
+  if(active===el&&!force) return;
+  if(active) active.classList.remove('reading');
+  active=el;el.classList.add('reading');
+  const d=el.closest('details');
+  if(d&&!d.open) d.open=true;
+  try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}
+ }
+ function unmark(){if(active){active.classList.remove('reading');active=null}}
+
+ function ui(){
+  const on=state!=='idle';
+  player.hidden=!on;
+  document.body.classList.toggle('reading-on',on);
+  toggleBtn.textContent=state==='paused'?'Retomar':'Pausar';
+  read.textContent=on?'Recomeçar leitura':'Ler página em voz alta';
+ }
+ function leavePlayer(){
+  if(player.contains(document.activeElement)) read.focus();
+ }
+ function finish(msg){
+  run++;state='idle';idx=0;unmark();ui();leavePlayer();setStatus(msg);
+ }
+ function failed(){
+  run++;
+  if(synth) synth.cancel();
+  state='paused';ui();
+  setStatus('Não foi possível continuar a leitura. Verifique o volume e toque em Retomar para tentar de novo.');
+ }
+
+ function speakCurrent(tries){
+  const myRun=run;
+  if(idx>=items.length){finish('Leitura concluída.');return}
+  const it=items[idx];
+  mark(it.el,false);
+  const u=new SpeechSynthesisUtterance(it.text);
+  u.lang=voice?voice.lang:'pt-BR';
+  if(voice) u.voice=voice;
+  u.rate=0.95;
+  let started=false;
+  u.onstart=()=>{started=true};
+  u.onboundary=()=>{started=true};
+  u.onend=()=>{
+   if(myRun!==run||state!=='speaking') return;
+   idx++;speakCurrent(0);
+  };
+  u.onerror=(e)=>{
+   if(myRun!==run) return;
+   const err=e&&e.error;
+   if(err==='canceled'||err==='interrupted') return;
+   failed();
+  };
+  current=u; // mantém referência (evita que o Chrome descarte o objeto e a fala trave)
+  synth.speak(u);
+  setTimeout(()=>{
+   if(myRun!==run||state!=='speaking'||started||current!==u||synth.speaking) return;
+   if(!tries){
+    synth.cancel();
+    setTimeout(()=>{if(myRun===run&&state==='speaking') speakCurrent(1)},100);
+   }else{failed()}
+  },4000);
+ }
+ function startAt(i){
+  run++;const myRun=run;
+  idx=i;state='speaking';
+  const busy=synth.speaking||synth.pending;
+  if(busy) synth.cancel();
+  ui();
+  // sem atraso quando possível: iPhones exigem que a fala nasça do toque do usuário
+  if(busy) setTimeout(()=>{if(myRun===run&&state==='speaking') speakCurrent(0)},80);
+  else speakCurrent(0);
+ }
+ function pauseReading(msg){
+  if(state!=='speaking') return;
+  run++;synth.cancel();
+  state='paused';ui();
+  setStatus(msg||'Leitura pausada. Toque em Retomar para continuar de onde parou.');
+ }
+ function goBlock(delta){
+  if(state==='idle'||!items.length) return;
+  const cur=items[Math.min(idx,items.length-1)].block;
+  let t=cur+delta;
+  if(delta<0&&idx>blockStarts[cur]) t=cur; // no meio do trecho: volta ao início dele
+  t=Math.max(0,Math.min(blocks.length-1,t));
+  const target=blockStarts[t];
+  const label='Trecho '+(t+1)+' de '+blocks.length+'.';
+  if(state==='paused'){
+   run++;idx=target;mark(items[idx].el,true);
+   setStatus(label+' Toque em Retomar para ouvir.');
   }else{
-   window.speechSynthesis.resume();
+   startAt(target);mark(items[idx].el,true);
+   setStatus(label);
   }
+ }
+
+ read.addEventListener('click',()=>{
+  if(!synth){
+   setStatus('Leitura em voz alta não é suportada neste navegador. Use o leitor de tela do aparelho.');return;
+  }
+  buildItems();
+  if(!items.length){setStatus('Não há texto visível para ler.');return}
+  unmark();
+  startAt(0);
+  setStatus('Leitura iniciada.');
  });
- stop.addEventListener('click',()=>{
-  speechRun++;if('speechSynthesis' in window) window.speechSynthesis.cancel();
-  speechState='idle';speechIndex=0;speechChunks=[];
-  updateSpeechControls('Leitura parada. Para ouvir novamente, selecione “Iniciar leitura”.');
+ toggleBtn.addEventListener('click',()=>{
+  if(state==='speaking') pauseReading();
+  else if(state==='paused'){startAt(idx);mark(items[idx].el,true);setStatus('Leitura retomada.')}
  });
- updateSpeechControls('Leitura não iniciada.');
+ prevBtn.addEventListener('click',()=>goBlock(-1));
+ nextBtn.addEventListener('click',()=>goBlock(1));
+ stopBtn.addEventListener('click',()=>{
+  if(synth) synth.cancel();
+  finish('Leitura parada. Para ouvir novamente, toque em “Ler página em voz alta”.');
+ });
+ // Celulares interrompem a fala ao bloquear a tela ou trocar de aba:
+ // o estado passa a "pausada" para que o botão Retomar funcione ao voltar.
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='speaking') pauseReading('Leitura pausada porque a tela foi ocultada. Toque em Retomar para continuar.');
+ });
+ window.addEventListener('pagehide',()=>{if(synth) synth.cancel()});
+ ui();
  const search=document.getElementById('siteSearch');
  const sections=[...document.querySelectorAll('.searchable')];
  function doSearch(){
+  if(state!=='idle') finish('Leitura parada porque a busca foi alterada.');
   const q=search.value.trim().toLocaleLowerCase('pt-BR');let count=0;
   sections.forEach(s=>{const match=!q||s.innerText.toLocaleLowerCase('pt-BR').includes(q);s.classList.toggle('hidden',!match);if(match)count++});
   announce(q?count+' seção(ões) com resultados.':'Todas as seções estão visíveis.');
