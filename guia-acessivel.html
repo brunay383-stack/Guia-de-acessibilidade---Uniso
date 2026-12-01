@@ -1,97 +1,139 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Guia digital acessível sobre direitos, recursos e apoios para estudantes da Universidade de Sorocaba — UNISO.">
-<meta name="theme-color" content="#123b5d">
-<title>Acessibilidade na Vida Universitária | Guia UNISO</title>
-<style>
-:root{
- --bg:#fff;--panel:#f3f6f8;--text:#172532;--muted:#405363;--brand:#123b5d;
- --brand2:#075b78;--link:#064fa5;--border:#647786;--focus:#ffbf00;
- --base:18px;--measure:78ch;
-}
+<meta name="description" content="Guia digital de acessibilidade da UNISO, em versão para baixa visão e leitura por voz: texto ampliável, três esquemas de cor e leitura em voz alta.">
+<title>Acessibilidade na Vida Universitária | Guia UNISO — versão para baixa visão e leitura por voz</title>
+<style>:root{--base:22px;--measure:62ch;--page:#eaf2f3;--surface:#fff;--fg:#0f1b24;--muted:#2d3f4a;--panel:#eaf3f4;--tint:#dff0f1;--edge:#4f6b76;--accent:#006d77;--on-accent:#fff;--link:#0a4f9e;--btn-bg:#0b3c49;--btn-fg:#fff;--focus:#c24100;--mark-bg:#ffd54a;--mark-fg:#000;--hero-bg:linear-gradient(135deg,#0b3c49 0%,#006d77 100%);--hero-fg:#fff;--hero-btn-bg:#fff;--hero-btn-fg:#0b3c49;color-scheme:light}
+:root[data-theme=dark]{--page:#000;--surface:#0b0b0b;--fg:#ffe600;--muted:#fff3a0;--panel:#1a1a1a;--tint:#201d00;--edge:#c9b400;--accent:#ffe600;--on-accent:#000;--link:#7df9ff;--btn-bg:#ffe600;--btn-fg:#000;--focus:#00e5ff;--hero-bg:#000;--hero-fg:#ffe600;--hero-btn-bg:#ffe600;--hero-btn-fg:#000;color-scheme:dark}
+:root[data-theme=blue]{--page:#071a2e;--surface:#0a2540;--fg:#fff;--muted:#e6eef8;--panel:#12365c;--tint:#143d68;--edge:#8fb4dc;--accent:#ffd54a;--on-accent:#0a2540;--link:#ffd54a;--btn-bg:#fff;--btn-fg:#0a2540;--focus:#ffd54a;--hero-bg:linear-gradient(135deg,#0a2540 0%,#16457a 100%);--hero-fg:#fff;--hero-btn-bg:#ffd54a;--hero-btn-fg:#0a2540;color-scheme:dark}
 *{box-sizing:border-box}
-html{font-size:var(--base);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
-body.contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#f2f2f2;--brand:#000;--brand2:#ff0;--link:#ff0;--border:#fff;--focus:#0ff;color-scheme:dark}
-a{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
-a:hover{text-decoration-thickness:3px}
-button,input,textarea{font:inherit}
-button{min-height:46px;padding:.55rem .85rem;border:2px solid var(--border);border-radius:.45rem;background:var(--panel);color:var(--text);font-weight:700;cursor:pointer}
-button:hover{outline:2px solid var(--brand2)}
-:focus-visible{outline:4px solid var(--focus)!important;outline-offset:3px!important}
-.skip{position:absolute;left:.5rem;top:-100px;background:var(--focus);color:#000;padding:.7rem;z-index:20}
-.skip:focus{top:.5rem}
-header{background:var(--brand);color:#fff;border-bottom:5px solid var(--brand2)}
-.header-inner,.container{width:min(1160px,94%);margin:auto}
-.header-inner{padding:1.2rem 0}
-.kicker{margin:0 0 .3rem;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-header h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.18;margin:.2rem 0}
-header p{max-width:75ch}
-nav{margin-top:1rem}
-nav ul{display:flex;flex-wrap:wrap;gap:.45rem .8rem;list-style:none;padding:0;margin:0}
-nav a{display:inline-block;color:#fff;padding:.35rem .2rem;font-weight:700}
-.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.toolbar button{background:#fff;color:#123b5d;border-color:#fff}
-main{padding:1.5rem 0 3rem}
-.intro{padding:1.2rem;background:var(--panel);border-left:6px solid var(--brand2);border-radius:.5rem}
-h2{font-size:1.65rem;line-height:1.25;margin:2.2rem 0 .7rem}
-h3{font-size:1.2rem;line-height:1.35;margin:1.35rem 0 .35rem}
+html{font-size:var(--base);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--fg);font-family:Verdana,Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8;letter-spacing:.01em;overflow-wrap:break-word}
+html.space body{line-height:2.1;letter-spacing:.07em;word-spacing:.18em}
+html.space p,html.space li{margin-bottom:1.6em}
+.wrap{width:min(60rem,100% - 2rem);margin:0 auto}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;line-height:1.15;margin:.3em 0 .4em}
+h2{font-size:1.7rem;line-height:1.3;margin:0 0 .7em;font-weight:800}
+h3{font-size:1.3rem;line-height:1.4;margin:1.6em 0 .4em;font-weight:800}
 p,ul,ol{max-width:var(--measure)}
-li{padding-left:.15rem;margin:.22rem 0}
-section{scroll-margin-top:1rem}
-.chapter{padding:1rem 1.1rem;margin:1.2rem 0;border:1px solid var(--border);border-radius:.65rem}
-.chapter>h2{margin-top:.25rem}
-.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
-.card{border:1px solid var(--border);border-radius:.5rem;padding:1rem;background:var(--panel)}
-.card h3{margin-top:0}
-.callout{border:2px solid var(--brand2);padding:1rem;border-radius:.5rem;background:var(--panel);margin:1rem 0}
-.searchbox{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
-.searchbox label{width:100%;font-weight:700}
-input[type=search],input[type=text],textarea{width:100%;max-width:42rem;padding:.7rem;border:2px solid var(--border);border-radius:.4rem;background:var(--bg);color:var(--text);min-height:48px}
-textarea{min-height:130px}
-.searchbox input{flex:1 1 260px;width:auto}
-.status{min-height:1.6em;color:var(--muted)}
-.contact{font-weight:700}
-details{border:1px solid var(--border);border-radius:.4rem;padding:.65rem .85rem;margin:.65rem 0;background:var(--panel)}
-summary{font-weight:700;cursor:pointer}
+p{margin:0 0 1em}
+ul,ol{padding-left:1.4em}
+li{margin:.5em 0}
+a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
+:focus-visible{outline:5px solid var(--focus)!important;outline-offset:3px!important}
+main:focus,nav:focus{outline:none}
+.skip{position:absolute;left:.5rem;top:-20rem;z-index:50;background:var(--btn-bg);color:var(--btn-fg);padding:.8rem 1rem;border-radius:.6rem}
+.skip:focus{top:.5rem}
+button{font:inherit;font-weight:700;line-height:1.3;min-height:48px;padding:.5em 1.1em;border:3px solid var(--btn-bg);border-radius:.8rem;background:var(--btn-bg);color:var(--btn-fg);cursor:pointer}
+button[aria-pressed=true]{background:var(--surface);color:var(--fg);box-shadow:inset 0 0 0 3px var(--btn-bg)}
+button[aria-pressed=true]::before{content:"✓ "}
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-fg);padding:1.6rem 0 2rem;border-bottom:6px solid var(--accent)}
+.hero::after{content:"";position:absolute;right:-7rem;top:-7rem;width:22rem;height:22rem;border-radius:50%;border:2.6rem solid rgba(255,255,255,.09);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.kicker{font-size:.9rem;font-weight:700;margin:0}
+.lead{font-size:1.1rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 1.4rem;max-width:none}
+.chips li{margin:0;padding:.2em .8em;border:2px solid currentColor;border-radius:2rem;font-size:.85rem;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1rem}
+.big{width:100%;max-width:var(--measure);font-size:1.15rem;min-height:3.5rem}
+.hero .big{background:var(--hero-btn-bg);color:var(--hero-btn-fg);border-color:var(--hero-btn-bg)}
+.status{min-height:1.6em;font-weight:700;margin:.4rem 0}
+.hero #readStatus{color:var(--hero-fg)}
+details{border:2px solid var(--edge);border-radius:1rem;margin:1rem 0;background:var(--surface);max-width:none;overflow:hidden}
+summary{padding:.8em 1em;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";content:"▸ " / "";color:var(--accent)}
+details[open]>summary::before{content:"▾ ";content:"▾ " / ""}
+details[open]>summary{border-bottom:2px solid var(--edge);background:var(--tint)}
+details>p,details>div,details>ul{padding:0 1em;margin-left:0}
+details>p:first-of-type,details>div:first-of-type{padding-top:.8em}
+details>p:last-child{padding-bottom:.4em}
+.hero .settings{margin:1.2rem 0 0;color:var(--fg)}
+.set-title{font-weight:700;margin:1rem 0 .2rem}
+.toc{margin-top:2rem}
+.toc ul{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.toc li{margin:0}
+.toc a{display:flex;align-items:center;gap:.8rem;height:100%;padding:.8em 1em;background:var(--surface);border:2px solid var(--edge);border-radius:1rem;box-shadow:0 3px 0 var(--edge);text-decoration:none;color:var(--fg)}
+.toc a:hover,.toc a:focus{text-decoration:underline}
+.num{display:inline-grid;place-items:center;flex:none;min-width:2.2em;height:2.2em;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.85em;line-height:1}
+.chapter,.intro{background:var(--surface);border:2px solid var(--edge);border-radius:1.2rem;padding:1.4rem 1.3rem;margin:1.6rem 0;box-shadow:0 3px 0 var(--edge)}
+.intro{background:var(--tint)}
+.chapter>h2{display:flex;align-items:center;gap:.7rem;padding-bottom:.6rem;border-bottom:3px solid var(--accent)}
+.cardgrid{display:block}
+.card{background:var(--panel);border:2px solid var(--edge);border-top:8px solid var(--accent);border-radius:1rem;padding:.4rem 1.2rem .6rem;margin:1rem 0}
+.card h3{margin-top:.8rem}
+.callout{border:2px solid var(--edge);border-left:12px solid var(--accent);border-radius:1rem;background:var(--tint);padding:1rem 1.2rem;margin:1.5rem 0;max-width:var(--measure)}
+.callout h2{font-size:1.5rem}
 .small{font-size:.9rem;color:var(--muted)}
-footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem 0}
+.back{display:inline-block;margin-top:1rem}
+.searchbox{margin:2rem 0 .5rem}
+.searchbox label{display:block;font-weight:700;margin-bottom:.4em}
+input[type=search]{width:100%;max-width:var(--measure);min-height:3.4rem;font:inherit;padding:.5em .8em;border:3px solid var(--edge);border-radius:.8rem;background:var(--surface);color:var(--fg)}
+.searchbox button{margin-top:.7rem}
 .hidden{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:650px){.header-inner{padding:1rem 0}.toolbar button{flex:1 1 42%}nav ul{gap:.35rem .65rem}.chapter{padding:.8rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-@media print{header{background:#fff;color:#000;border:0}nav,.toolbar,.searchbox,footer .toplink{display:none!important}body{font-size:12pt;color:#000;background:#fff}.chapter{break-inside:avoid;border:0;padding:0}}
+.reading{background:var(--mark-bg);color:var(--mark-fg);box-shadow:0 0 0 .25rem var(--mark-bg);border-radius:.3rem}
+.reading a,.reading *{color:var(--mark-fg)!important}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);color:var(--fg);border-top:6px solid var(--accent);border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.28);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px))}
+.player-inner{width:min(60rem,100%);margin:0 auto}
+.player-msg{margin:0 0 .5rem;font-size:.85rem;line-height:1.35;max-width:none;font-weight:700}
+.player-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.5rem}
+.player button{padding:.4em .3em;min-width:0;font-size:.85rem}
+footer{background:var(--hero-bg);color:var(--hero-fg);border-top:6px solid var(--accent);margin-top:2.5rem;padding:1.5rem 0 2rem}
+footer a,footer .small{color:var(--hero-fg)}
+@media print{.skip,.settings,.searchbox,.player,.toc,.back,#readBox,.chips{display:none!important}body,.hero,footer{background:#fff!important;color:#000!important}.chapter,.intro{box-shadow:none;break-inside:avoid}a{color:#000}}
 </style>
+<script>try{var p=JSON.parse(localStorage.getItem('guiaUnisoPrefs')||'{}');var r=document.documentElement;if(p.theme)r.setAttribute('data-theme',p.theme);if(p.size)r.style.setProperty('--base',p.size+'px');if(p.space)r.className='space'}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
-<header>
- <div class="header-inner">
-  <p class="kicker">Universidade de Sorocaba · Curso de Terapia Ocupacional · Projeto Integrador 2026</p>
-  <h1>Acessibilidade na Vida Universitária</h1>
-  <p>Guia de direitos, recursos e apoios para estudantes da UNISO. Informação, autonomia e participação.</p>
-  <nav aria-label="Navegação principal"><ul>
-   <li><a href="#apresentacao">Apresentação</a></li><li><a href="#cap1">Capítulo 1</a></li>
-   <li><a href="#cap2">Capítulo 2</a></li><li><a href="#cap3">Capítulo 3</a></li>
-   <li><a href="#cap4">Capítulo 4</a></li><li><a href="#cap5">Capítulo 5</a></li>
-   <li><a href="#cap6">Capítulo 6</a></li>
-  </ul></nav>
-  <div class="toolbar" role="group" aria-label="Ferramentas de acessibilidade">
-   <button type="button" id="fontDown" aria-label="Diminuir tamanho do texto">A− Texto</button>
-   <button type="button" id="fontUp" aria-label="Aumentar tamanho do texto">A+ Texto</button>
-   <button type="button" id="contrast" aria-pressed="false">Ativar alto contraste</button>
-   <button type="button" id="read">Iniciar leitura</button>
-   <button type="button" id="pauseRead" disabled>Pausar leitura</button>
-   <button type="button" id="resumeRead" disabled>Retomar leitura</button>
-   <button type="button" id="stopRead" disabled>Parar leitura</button>
-   <span id="readStatus" class="status" role="status" aria-live="polite">Leitura não iniciada.</span>
-  </div>
+<a class="skip" href="#conteudo">Ir direto ao conteúdo</a>
+<a class="skip" href="#sumario">Ir para o sumário</a>
+<header class="hero"><div class="wrap">
+ <p class="kicker">Universidade de Sorocaba — Terapia Ocupacional — Projeto Integrador 2026</p>
+ <h1>Acessibilidade na Vida Universitária</h1>
+ <p class="lead">Guia de direitos, recursos e apoios para estudantes da UNISO. Esta versão tem texto ampliável, cores de alto contraste e leitura em voz alta.</p>
+ <ul class="chips"><li>Texto ampliável até 200%</li><li>Três esquemas de cor</li><li>Leitura em voz alta</li></ul>
+ <div id="readBox">
+  <button type="button" id="read" class="big">Ler página em voz alta</button>
+  <p id="readStatus" class="status" role="status" aria-live="polite">Leitura não iniciada.</p>
  </div>
-</header>
-<main id="conteudo" class="container" tabindex="-1">
+ <details class="settings" id="ajustes" open>
+  <summary>Ajustes de leitura: tamanho, cores e espaçamento</summary>
+  <div>
+   <p class="set-title" id="lblSize">Tamanho do texto: <span id="sizeVal">100%</span></p>
+   <div class="row" role="group" aria-labelledby="lblSize">
+    <button type="button" id="fontDown">Diminuir texto</button>
+    <button type="button" id="fontUp">Aumentar texto</button>
+   </div>
+   <p class="set-title" id="lblTheme">Cores</p>
+   <div class="row" role="group" aria-labelledby="lblTheme">
+    <button type="button" data-theme-btn="light" aria-pressed="false">Preto sobre branco</button>
+    <button type="button" data-theme-btn="dark" aria-pressed="false">Amarelo sobre preto</button>
+    <button type="button" data-theme-btn="blue" aria-pressed="false">Branco sobre azul-escuro</button>
+   </div>
+   <p class="set-title" id="lblSpace">Espaçamento</p>
+   <div class="row" role="group" aria-labelledby="lblSpace">
+    <button type="button" id="spaceBtn" aria-pressed="false">Mais espaço entre linhas e letras</button>
+   </div>
+   <div class="row"><button type="button" id="resetPrefs">Restaurar ajustes padrão</button></div>
+   <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+  </div>
+ </details>
+</div></header>
+<nav id="sumario" class="wrap toc" aria-labelledby="toc-title" tabindex="-1">
+ <h2 id="toc-title">Sumário</h2>
+ <ul>
+  <li><a href="#apresentacao"><span class="num" aria-hidden="true">★</span><span>Apresentação</span></a></li>
+  <li><a href="#cap1"><span class="num">1</span><span>Acessibilidade no ambiente universitário</span></a></li>
+  <li><a href="#cap2"><span class="num">2</span><span>Conheça seus direitos</span></a></li>
+  <li><a href="#cap3"><span class="num">3</span><span>Acessibilidade na UNISO</span></a></li>
+  <li><a href="#cap4"><span class="num">4</span><span>Acessibilidade e Terapia Ocupacional</span></a></li>
+  <li><a href="#cap5"><span class="num">5</span><span>Acessibilidade na prática</span></a></li>
+  <li><a href="#cap6"><span class="num">6</span><span>Sua experiência também importa!</span></a></li>
+ </ul>
+</nav>
+<main id="conteudo" class="wrap" tabindex="-1">
  <section id="apresentacao" class="intro" aria-labelledby="intro-title">
   <h2 id="intro-title">Bem-vindo à acessibilidade universitária!</h2>
   <p>A vida universitária é feita de aprendizado, descobertas, convivência e novas experiências. Cada estudante vivencia essa trajetória de uma maneira, e algumas pessoas podem encontrar barreiras que dificultam sua participação nas atividades acadêmicas e no cotidiano da universidade.</p>
@@ -108,7 +150,7 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
  <p id="searchStatus" class="status" role="status" aria-live="polite"></p>
 
  <section id="cap1" class="chapter searchable">
-  <h2>1. Acessibilidade no ambiente universitário</h2>
+  <h2><span class="num">1</span><span>Acessibilidade no ambiente universitário</span></h2>
   <h3>O que é acessibilidade?</h3>
   <p>Acessibilidade é garantir que todas as pessoas possam utilizar espaços, serviços e informações e participar de atividades com segurança, autonomia e igualdade de oportunidades.</p>
   <ul><li><strong>Circular:</strong> acessar salas de aula, bibliotecas, laboratórios e demais espaços.</li><li><strong>Aprender:</strong> acompanhar aulas, utilizar materiais e realizar avaliações.</li><li><strong>Comunicar-se:</strong> receber e compartilhar informações de maneira acessível.</li><li><strong>Participar:</strong> integrar atividades, eventos, projetos e momentos de convivência.</li><li><strong>Ter autonomia:</strong> realizar atividades com o menor número possível de barreiras.</li></ul>
@@ -123,10 +165,11 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
    <article class="card"><h3>Barreiras atitudinais</h3><p>Relacionam-se ao preconceito e à falta de respeito: tratar a pessoa com deficiência como incapaz, ignorar suas opiniões, fazer comentários preconceituosos ou oferecer ajuda sem respeitar sua autonomia.</p></article>
   </div>
   <p><strong>Eliminar barreiras é responsabilidade de todos.</strong></p>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
  <section id="cap2" class="chapter searchable">
-  <h2>2. Conheça seus direitos</h2>
+  <h2><span class="num">2</span><span>Conheça seus direitos</span></h2>
   <h3>Direito à educação inclusiva</h3>
   <p>A educação inclusiva garante às pessoas com deficiência oportunidades de acesso, permanência, aprendizagem e participação no ensino superior, sem discriminação.</p>
   <ul><li><strong>Acesso:</strong> oportunidades de ingressar no ensino superior.</li><li><strong>Permanência:</strong> condições para continuar os estudos.</li><li><strong>Aprendizagem:</strong> acesso aos conteúdos e estratégias necessárias.</li><li><strong>Participação:</strong> fazer parte de aulas, avaliações e experiências universitárias.</li><li><strong>Acessibilidade:</strong> recursos e adaptações necessários para superar barreiras.</li></ul>
@@ -149,10 +192,11 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
   <p>Procure os canais institucionais, apresente a documentação médica solicitada e informe quais atividades estão sendo prejudicadas. A apresentação de atestado não significa abono automático de todas as faltas; cada situação deve ser analisada conforme a legislação e os procedimentos aplicáveis.</p>
   <h3>Liberdade religiosa e vida acadêmica</h3>
   <p>A Lei nº 13.796/2019 acrescentou o artigo 7º-A à LDB e prevê alternativas acadêmicas para estudantes que não podem participar de atividades em dias de guarda religiosa. Podem ser previstas outra data para prova, atividade alternativa ou outra forma de cumprimento. O estudante deve apresentar requerimento prévio e motivado, seguindo os procedimentos institucionais.</p>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
  <section id="cap3" class="chapter searchable">
-  <h2>3. Acessibilidade na UNISO</h2>
+  <h2><span class="num">3</span><span>Acessibilidade na UNISO</span></h2>
   <h3>Núcleo de Acessibilidade da UNISO</h3>
   <p>O Núcleo é o principal setor da UNISO para atendimento relacionado às necessidades de estudantes com deficiência ou transtornos de aprendizagem. Busca favorecer a participação na vida universitária, com orientação e recursos conforme as necessidades identificadas individualmente.</p>
   <h3>Como solicitar apoio</h3>
@@ -189,10 +233,11 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
   <p><strong>PROBEX:</strong> Programa de Bolsas de Extensão. Telefone <a href="tel:+551521017072">(15) 2101-7072</a>, WhatsApp <a href="https://wa.me/5515981050588">(15) 98105-0588</a>, e-mail <a href="mailto:probex@uniso.br">probex@uniso.br</a>. Local: 2º andar do Prédio Administrativo.</p>
   <p><strong>Iniciação Científica:</strong> PIBIC/CNPq, PROBIC, PROBITI e PROVIC. Telefone <a href="tel:+551521017005">(15) 2101-7005</a>, e-mail <a href="mailto:ic@uniso.br">ic@uniso.br</a>.</p>
   <p class="small">Serviços, programas, horários, contatos e benefícios podem mudar e possuem critérios específicos. Confirme as informações diretamente com o setor responsável antes de se deslocar ou realizar inscrição.</p>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
  <section id="cap4" class="chapter searchable">
-  <h2>4. Acessibilidade e Terapia Ocupacional</h2>
+  <h2><span class="num">4</span><span>Acessibilidade e Terapia Ocupacional</span></h2>
   <h3>Ocupações humanas</h3>
   <p>O dia a dia universitário inclui estudar, trabalhar, alimentar-se, cuidar da saúde, descansar, deslocar-se e conviver. Na Terapia Ocupacional, essas atividades são chamadas de ocupações humanas.</p>
   <ul><li><strong>Educação:</strong> aulas, estudos, provas, trabalhos e pesquisas.</li><li><strong>Autocuidado:</strong> alimentação, vestuário e higiene.</li><li><strong>Gerenciamento da saúde:</strong> consultas, tratamentos e organização de medicamentos.</li><li><strong>Descanso e sono:</strong> pausas e recuperação.</li><li><strong>Trabalho:</strong> conciliação das responsabilidades profissionais e estudos.</li><li><strong>Lazer e participação social:</strong> eventos, grupos, cultura e convivência.</li></ul>
@@ -201,10 +246,11 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
   <h3>Contribuições da Terapia Ocupacional</h3>
   <ul><li>Identificação de barreiras à participação acadêmica.</li><li>Orientação sobre adaptações de ambientes e mobiliário.</li><li>Uso de recursos de tecnologia assistiva.</li><li>Organização da rotina de estudos e atividades diárias.</li><li>Estratégias para facilitar tarefas acadêmicas.</li><li>Orientações sobre descanso, conservação de energia e equilíbrio da rotina.</li><li>Incentivo à autonomia e à participação social e universitária.</li></ul>
   <div class="callout">A inclusão não depende apenas de o estudante se adaptar à universidade. O ambiente e a organização das atividades também precisam considerar diferentes necessidades.</div>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
  <section id="cap5" class="chapter searchable">
-  <h2>5. Acessibilidade na prática</h2>
+  <h2><span class="num">5</span><span>Acessibilidade na prática</span></h2>
   <h3>Recursos de acessibilidade</h3>
   <div class="cardgrid">
    <article class="card"><h3>Comunicação</h3><ul><li>Libras e interpretação em Libras.</li><li>Legendas e transcrição de áudio e vídeo.</li><li>Comunicação Aumentativa e Alternativa (CAA), quando necessária.</li><li>Linguagem clara e objetiva.</li></ul></article>
@@ -219,122 +265,282 @@ footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem
   <h3>Para participar das atividades</h3><ul><li>Informe necessidades aos canais responsáveis.</li><li>Verifique antecipadamente as condições de acesso.</li><li>Peça orientação quando houver dificuldade para usar serviços ou recursos.</li><li>Procure apoio quando uma barreira impedir sua participação.</li></ul>
   <h3>Para cuidar da rotina</h3><ul><li>Reserve momentos para alimentação, descanso e autocuidado.</li><li>Observe situações que tornam as atividades mais difíceis.</li><li>Identifique recursos e estratégias para realizar tarefas com autonomia.</li><li>Busque orientação quando precisar de adaptações.</li></ul>
   <p><strong>Onde buscar ajuda?</strong> Consulte o <a href="#cap3">capítulo 3 — Acessibilidade na UNISO</a> para encontrar contatos, serviços e orientações sobre como solicitar atendimento.</p>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
  <section id="cap6" class="chapter searchable">
-  <h2>6. Sua experiência também importa!</h2>
+  <h2><span class="num">6</span><span>Sua experiência também importa!</span></h2>
   <p>Cada estudante vivencia a universidade de uma maneira. Ouvir quem faz parte desse ambiente ajuda a compreender dificuldades do cotidiano acadêmico.</p>
   <p>Você já enfrentou alguma barreira de acessibilidade na UNISO? Teve dificuldade para circular, acessar informações, acompanhar atividades ou utilizar algum serviço? Sua experiência pode ajudar a identificar situações que precisam de atenção e informações que podem ser aprimoradas neste guia.</p>
   <p><strong>Sua opinião faz a diferença!</strong> As contribuições podem ajudar a identificar informações que precisam ser complementadas e orientar futuras atualizações do guia.</p>
+  <p><a class="back" href="#sumario">Voltar ao sumário</a></p>
  </section>
 
 
  <div class="callout"><h2>Encerramento</h2><p><strong>A universidade também é um espaço de todos!</strong> Uma universidade acessível reconhece diferenças, respeita direitos e busca oferecer condições para que todos participem da vida acadêmica.</p><p>Curso de Terapia Ocupacional — Universidade de Sorocaba (UNISO) · Projeto Integrador · 2026.</p></div>
 </main>
-<footer><div class="container"><p><strong>Acessibilidade se constrói com informação, respeito e participação.</strong></p><p><a class="toplink" href="#conteudo">Voltar ao início do conteúdo</a></p><p class="small">Portal demonstrativo em arquivo HTML único. Compatibilidade e recursos variam conforme navegador, sistema operacional e tecnologias assistivas instaladas.</p></div></footer>
+<footer><div class="wrap"><p><strong>Acessibilidade se constrói com informação, respeito e participação.</strong></p><p><a href="#sumario">Voltar ao sumário</a></p><p class="small">Os ajustes ficam salvos neste aparelho. Recursos de voz variam conforme o navegador e o sistema do telefone; o leitor de tela do aparelho (TalkBack, VoiceOver) também funciona com esta página.</p></div></footer>
+<div class="player" id="player" role="region" aria-label="Controles de leitura em voz alta" hidden>
+ <div class="player-inner">
+  <p class="player-msg" id="playerMsg" aria-hidden="true"></p>
+  <div class="player-btns">
+   <button type="button" id="prevRead"><span aria-hidden="true">◀ </span>Anterior</button>
+   <button type="button" id="toggleRead">Pausar</button>
+   <button type="button" id="nextRead">Próximo<span aria-hidden="true"> ▶</span></button>
+   <button type="button" id="stopRead">Parar</button>
+  </div>
+ </div>
+</div>
 <script>
 (()=> {
- const root=document.documentElement, body=document.body;
- let size=18;
+ const root=document.documentElement;
+ const KEY='guiaUnisoPrefs',SIZES=[18,22,26,30,36,44],DEF=22;
+ const sysDark=()=>!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+ let prefs={size:DEF,theme:sysDark()?'dark':'light',space:false};
+ try{const s=localStorage.getItem(KEY);if(s) Object.assign(prefs,JSON.parse(s))}catch(e){}
+ if(SIZES.indexOf(prefs.size)<0) prefs.size=DEF;
  const status=document.getElementById('searchStatus');
- const announce=(msg)=>{status.textContent=msg};
- document.getElementById('fontUp').addEventListener('click',()=>{size=Math.min(30,size+2);root.style.setProperty('--base',size+'px');announce('Tamanho do texto: '+size+' pixels.')});
- document.getElementById('fontDown').addEventListener('click',()=>{size=Math.max(14,size-2);root.style.setProperty('--base',size+'px');announce('Tamanho do texto: '+size+' pixels.')});
- const contrast=document.getElementById('contrast');
- contrast.addEventListener('click',()=>{const on=body.classList.toggle('contrast');contrast.setAttribute('aria-pressed',String(on));contrast.textContent=on?'Desativar alto contraste':'Ativar alto contraste';announce(on?'Alto contraste ativado.':'Alto contraste desativado.')});
- const read=document.getElementById('read');
- const pauseRead=document.getElementById('pauseRead');
- const resumeRead=document.getElementById('resumeRead');
- const stop=document.getElementById('stopRead');
- const readStatus=document.getElementById('readStatus');
- let speechChunks=[];
- let speechIndex=0;
- let speechRun=0;
- let speechState='idle';
- function updateSpeechControls(message){
-  read.textContent=speechState==='idle'?'Iniciar leitura':'Reiniciar leitura';
-  read.setAttribute('aria-pressed',String(speechState==='speaking'));
-  pauseRead.disabled=speechState!=='speaking';
-  resumeRead.disabled=speechState!=='paused';
-  stop.disabled=speechState==='idle';
-  if(message) readStatus.textContent=message;
+ const setStatus2=document.getElementById('settingsStatus');
+ const announce=(msg)=>{setStatus2.textContent=msg};
+ const announceSearch=(msg)=>{status.textContent=msg};
+ let booted=false;
+ function applyPrefs(){
+  root.style.setProperty('--base',prefs.size+'px');
+  root.setAttribute('data-theme',prefs.theme);
+  root.classList.toggle('space',!!prefs.space);
+  document.getElementById('sizeVal').textContent=Math.round(prefs.size/DEF*100)+'%';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn]'),b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-btn')===prefs.theme)));
+  document.getElementById('spaceBtn').setAttribute('aria-pressed',String(!!prefs.space));
+  if(booted) fitPlayer();
  }
- function makeSpeechChunks(text){
-  const paragraphs=text.split(/\n+/).map(t=>t.trim()).filter(Boolean);
-  const chunks=[];
-  for(const paragraph of paragraphs){
-   let remaining=paragraph;
-   while(remaining.length>220){
-    let cut=remaining.lastIndexOf(' ',220);
-    if(cut<100) cut=220;
-    chunks.push(remaining.slice(0,cut).trim());
-    remaining=remaining.slice(cut).trim();
+ function savePrefs(){try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch(e){}}
+ function changeSize(d){
+  const i=SIZES.indexOf(prefs.size),n=Math.max(0,Math.min(SIZES.length-1,i+d));
+  if(n===i){announce(d>0?'Tamanho máximo do texto.':'Tamanho mínimo do texto.');return}
+  prefs.size=SIZES[n];applyPrefs();savePrefs();announce('Tamanho do texto: '+Math.round(prefs.size/DEF*100)+'%.');
+ }
+ document.getElementById('fontUp').addEventListener('click',()=>changeSize(1));
+ document.getElementById('fontDown').addEventListener('click',()=>changeSize(-1));
+ Array.prototype.forEach.call(document.querySelectorAll('[data-theme-btn]'),b=>b.addEventListener('click',()=>{
+  prefs.theme=b.getAttribute('data-theme-btn');applyPrefs();savePrefs();announce('Cores alteradas: '+b.textContent+'.');
+ }));
+ document.getElementById('spaceBtn').addEventListener('click',()=>{
+  prefs.space=!prefs.space;applyPrefs();savePrefs();announce(prefs.space?'Espaçamento ampliado ativado.':'Espaçamento ampliado desativado.');
+ });
+ document.getElementById('resetPrefs').addEventListener('click',()=>{
+  prefs={size:DEF,theme:sysDark()?'dark':'light',space:false};applyPrefs();savePrefs();announce('Ajustes restaurados ao padrão.');
+ });
+ applyPrefs();
+ /* ===== Leitura em voz alta =====
+    Não usa pause()/resume() do navegador (não funcionam de forma confiável em
+    Android e iPhone). "Pausar" interrompe a fala e guarda a posição; "Retomar"
+    volta a falar a partir do trecho em que parou. */
+ const synth=('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined')?window.speechSynthesis:null;
+ const read=document.getElementById('read');
+ const player=document.getElementById('player');
+ const playerMsg=document.getElementById('playerMsg');
+ const toggleBtn=document.getElementById('toggleRead');
+ const prevBtn=document.getElementById('prevRead');
+ const nextBtn=document.getElementById('nextRead');
+ const stopBtn=document.getElementById('stopRead');
+ const readStatus=document.getElementById('readStatus');
+ let items=[],blocks=[],blockStarts=[];
+ let idx=0,run=0,state='idle',voice=null,current=null,active=null; // state: idle | speaking | paused
+
+ function setStatus(msg){readStatus.textContent=msg;playerMsg.textContent=msg}
+ function pickVoice(){
+  if(!synth) return;
+  const list=synth.getVoices()||[];
+  const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
+  let found=null;
+  for(let i=0;i<list.length&&!found;i++){if(norm(list[i])==='pt-br') found=list[i]}
+  for(let i=0;i<list.length&&!found;i++){if(norm(list[i]).indexOf('pt')===0) found=list[i]}
+  voice=found;
+ }
+ if(synth){
+  pickVoice();
+  if(synth.addEventListener) synth.addEventListener('voiceschanged',pickVoice); else synth.onvoiceschanged=pickVoice;
+ }
+
+ function cleanText(t){
+  return String(t||'').replace(/\s+/g,' ').replace(/n[º°]\s*/gi,'número ').trim();
+ }
+ function splitSentences(t){
+  const out=[];let start=0;
+  for(let i=0;i<t.length;i++){
+   const c=t.charAt(i);
+   if((c==='.'||c==='!'||c==='?')&&(i===t.length-1||/\s/.test(t.charAt(i+1)))){
+    out.push(t.slice(start,i+1).trim());start=i+1;
    }
-   if(remaining) chunks.push(remaining);
   }
+  if(start<t.length){const r=t.slice(start).trim();if(r) out.push(r)}
+  return out.filter(Boolean);
+ }
+ function makeChunks(text){
+  const MAX=200,chunks=[];let buf='';
+  splitSentences(text).forEach(sentence=>{
+   let rest=sentence;
+   while(rest.length>MAX){
+    if(buf){chunks.push(buf);buf=''}
+    let cut=rest.lastIndexOf(' ',MAX);
+    if(cut<80) cut=MAX;
+    chunks.push(rest.slice(0,cut).trim());
+    rest=rest.slice(cut).trim();
+   }
+   if(!rest) return;
+   if(buf&&(buf+' '+rest).length>MAX){chunks.push(buf);buf=rest}
+   else buf=buf?buf+' '+rest:rest;
+  });
+  if(buf) chunks.push(buf);
   return chunks;
  }
- function speakNext(run){
-  if(run!==speechRun || speechState!=='speaking') return;
-  if(speechIndex>=speechChunks.length){
-   speechState='idle';speechIndex=0;speechChunks=[];
-   updateSpeechControls('Leitura concluída.');return;
-  }
-  const utterance=new SpeechSynthesisUtterance(speechChunks[speechIndex]);
-  utterance.lang='pt-BR';utterance.rate=0.95;
-  utterance.onend=()=>{
-   if(run!==speechRun || speechState!=='speaking') return;
-   speechIndex++;speakNext(run);
-  };
-  utterance.onerror=(event)=>{
-   if(run!==speechRun) return;
-   if(event.error==='canceled' || event.error==='interrupted') return;
-   speechState='idle';updateSpeechControls('Não foi possível continuar a leitura. Você pode iniciar novamente.');
-  };
-  window.speechSynthesis.speak(utterance);
+ function buildItems(){
+  items=[];blocks=[];blockStarts=[];
+  const nodes=document.querySelectorAll('main h2, main h3, main p, main li, main summary');
+  Array.prototype.forEach.call(nodes,el=>{
+   if(el.closest('.hidden,.status,.searchbox')) return;
+   const text=cleanText(el.textContent);
+   if(!text) return;
+   const b=blocks.length;
+   blocks.push(el);blockStarts.push(items.length);
+   makeChunks(text).forEach(t=>items.push({el:el,text:t,block:b}));
+  });
  }
- read.addEventListener('click',()=>{
-  if(!('speechSynthesis' in window)){
-   readStatus.textContent='Leitura em voz alta não é suportada neste navegador. Use um leitor de tela do dispositivo.';return;
-  }
-  speechRun++;window.speechSynthesis.cancel();
-  speechChunks=makeSpeechChunks(document.querySelector('main').innerText);
-  speechIndex=0;speechState='speaking';updateSpeechControls('Leitura iniciada.');speakNext(speechRun);
- });
- pauseRead.addEventListener('click',()=>{
-  if(speechState!=='speaking') return;
-  window.speechSynthesis.pause();speechState='paused';updateSpeechControls('Leitura pausada.');
- });
- resumeRead.addEventListener('click',()=>{
-  if(speechState!=='paused') return;
-  speechState='speaking';
-  updateSpeechControls('Leitura retomada.');
-  // No Android/Samsung, resume() pode não reiniciar a fala pausada.
-  // Reinicia o trecho atual para evitar que o botão não faça nada.
-  if(/Android/i.test(navigator.userAgent)){
-   speechRun++;
-   const run=speechRun;
-   window.speechSynthesis.cancel();
-   setTimeout(()=>speakNext(run),120);
+
+ function mark(el,force){
+  if(active===el&&!force) return;
+  if(active) active.classList.remove('reading');
+  active=el;el.classList.add('reading');
+  const d=el.closest('details');
+  if(d&&!d.open) d.open=true;
+  try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}
+ }
+ function unmark(){if(active){active.classList.remove('reading');active=null}}
+
+ function fitPlayer(){if(!player.hidden) document.body.style.paddingBottom=(player.offsetHeight+16)+'px'}
+ function ui(){
+  const on=state!=='idle';
+  player.hidden=!on;
+  document.body.style.paddingBottom=on?(player.offsetHeight+16)+'px':'';
+  toggleBtn.textContent=state==='paused'?'Retomar':'Pausar';
+  read.textContent=on?'Recomeçar leitura':'Ler página em voz alta';
+ }
+ function leavePlayer(){
+  if(player.contains(document.activeElement)) read.focus();
+ }
+ function finish(msg){
+  run++;state='idle';idx=0;unmark();ui();leavePlayer();setStatus(msg);
+ }
+ function failed(){
+  run++;
+  if(synth) synth.cancel();
+  state='paused';ui();
+  setStatus('Não foi possível continuar a leitura. Verifique o volume e toque em Retomar para tentar de novo.');
+ }
+
+ function speakCurrent(tries){
+  const myRun=run;
+  if(idx>=items.length){finish('Leitura concluída.');return}
+  const it=items[idx];
+  mark(it.el,false);
+  const u=new SpeechSynthesisUtterance(it.text);
+  u.lang=voice?voice.lang:'pt-BR';
+  if(voice) u.voice=voice;
+  u.rate=0.95;
+  let started=false;
+  u.onstart=()=>{started=true};
+  u.onboundary=()=>{started=true};
+  u.onend=()=>{
+   if(myRun!==run||state!=='speaking') return;
+   idx++;speakCurrent(0);
+  };
+  u.onerror=(e)=>{
+   if(myRun!==run) return;
+   const err=e&&e.error;
+   if(err==='canceled'||err==='interrupted') return;
+   failed();
+  };
+  current=u; // mantém referência (evita que o Chrome descarte o objeto e a fala trave)
+  synth.speak(u);
+  setTimeout(()=>{
+   if(myRun!==run||state!=='speaking'||started||current!==u||synth.speaking) return;
+   if(!tries){
+    synth.cancel();
+    setTimeout(()=>{if(myRun===run&&state==='speaking') speakCurrent(1)},100);
+   }else{failed()}
+  },4000);
+ }
+ function startAt(i){
+  run++;const myRun=run;
+  idx=i;state='speaking';
+  const busy=synth.speaking||synth.pending;
+  if(busy) synth.cancel();
+  ui();
+  // sem atraso quando possível: iPhones exigem que a fala nasça do toque do usuário
+  if(busy) setTimeout(()=>{if(myRun===run&&state==='speaking') speakCurrent(0)},80);
+  else speakCurrent(0);
+ }
+ function pauseReading(msg){
+  if(state!=='speaking') return;
+  run++;synth.cancel();
+  state='paused';ui();
+  setStatus(msg||'Leitura pausada. Toque em Retomar para continuar de onde parou.');
+ }
+ function goBlock(delta){
+  if(state==='idle'||!items.length) return;
+  const cur=items[Math.min(idx,items.length-1)].block;
+  let t=cur+delta;
+  if(delta<0&&idx>blockStarts[cur]) t=cur; // no meio do trecho: volta ao início dele
+  t=Math.max(0,Math.min(blocks.length-1,t));
+  const target=blockStarts[t];
+  const label='Trecho '+(t+1)+' de '+blocks.length+'.';
+  if(state==='paused'){
+   run++;idx=target;mark(items[idx].el,true);
+   setStatus(label+' Toque em Retomar para ouvir.');
   }else{
-   window.speechSynthesis.resume();
+   startAt(target);mark(items[idx].el,true);
+   setStatus(label);
   }
+ }
+
+ read.addEventListener('click',()=>{
+  if(!synth){
+   setStatus('Leitura em voz alta não é suportada neste navegador. Use o leitor de tela do aparelho.');return;
+  }
+  buildItems();
+  if(!items.length){setStatus('Não há texto visível para ler.');return}
+  unmark();
+  startAt(0);
+  setStatus('Leitura iniciada.');
  });
- stop.addEventListener('click',()=>{
-  speechRun++;if('speechSynthesis' in window) window.speechSynthesis.cancel();
-  speechState='idle';speechIndex=0;speechChunks=[];
-  updateSpeechControls('Leitura parada. Para ouvir novamente, selecione “Iniciar leitura”.');
+ toggleBtn.addEventListener('click',()=>{
+  if(state==='speaking') pauseReading();
+  else if(state==='paused'){startAt(idx);mark(items[idx].el,true);setStatus('Leitura retomada.')}
  });
- updateSpeechControls('Leitura não iniciada.');
+ prevBtn.addEventListener('click',()=>goBlock(-1));
+ nextBtn.addEventListener('click',()=>goBlock(1));
+ stopBtn.addEventListener('click',()=>{
+  if(synth) synth.cancel();
+  finish('Leitura parada. Para ouvir novamente, toque em “Ler página em voz alta”.');
+ });
+ // Celulares interrompem a fala ao bloquear a tela ou trocar de aba:
+ // o estado passa a "pausada" para que o botão Retomar funcione ao voltar.
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='speaking') pauseReading('Leitura pausada porque a tela foi ocultada. Toque em Retomar para continuar.');
+ });
+ window.addEventListener('pagehide',()=>{if(synth) synth.cancel()});
+ ui();
  const search=document.getElementById('siteSearch');
  const sections=[...document.querySelectorAll('.searchable')];
  function doSearch(){
+  if(state!=='idle') finish('Leitura parada porque a busca foi alterada.');
   const q=search.value.trim().toLocaleLowerCase('pt-BR');let count=0;
   sections.forEach(s=>{const match=!q||s.innerText.toLocaleLowerCase('pt-BR').includes(q);s.classList.toggle('hidden',!match);if(match)count++});
-  announce(q?count+' seção(ões) com resultados.':'Todas as seções estão visíveis.');
+  announceSearch(q?count+' seção(ões) com resultados.':'Todas as seções estão visíveis.');
  }
  search.addEventListener('input',doSearch);
  document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';doSearch();search.focus()});
+ booted=true;
 })();
 </script>
 </body>
