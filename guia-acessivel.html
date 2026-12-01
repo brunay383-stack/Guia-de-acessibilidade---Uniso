@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guia digital acessível sobre direitos, recursos e apoios para estudantes da Universidade de Sorocaba — UNISO.">
+<meta name="theme-color" content="#123b5d">
+<title>Acessibilidade na Vida Universitária | Guia UNISO</title>
+<style>
+:root{
+ --bg:#fff;--panel:#f3f6f8;--text:#172532;--muted:#405363;--brand:#123b5d;
+ --brand2:#075b78;--link:#064fa5;--border:#647786;--focus:#ffbf00;
+ --base:18px;--measure:78ch;
+}
+*{box-sizing:border-box}
+html{font-size:var(--base);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+body.contrast{--bg:#000;--panel:#111;--text:#fff;--muted:#f2f2f2;--brand:#000;--brand2:#ff0;--link:#ff0;--border:#fff;--focus:#0ff;color-scheme:dark}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:3px}
+button,input,textarea{font:inherit}
+button{min-height:46px;padding:.55rem .85rem;border:2px solid var(--border);border-radius:.45rem;background:var(--panel);color:var(--text);font-weight:700;cursor:pointer}
+button:hover{outline:2px solid var(--brand2)}
+:focus-visible{outline:4px solid var(--focus)!important;outline-offset:3px!important}
+.skip{position:absolute;left:.5rem;top:-100px;background:var(--focus);color:#000;padding:.7rem;z-index:20}
+.skip:focus{top:.5rem}
+header{background:var(--brand);color:#fff;border-bottom:5px solid var(--brand2)}
+.header-inner,.container{width:min(1160px,94%);margin:auto}
+.header-inner{padding:1.2rem 0}
+.kicker{margin:0 0 .3rem;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+header h1{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.18;margin:.2rem 0}
+header p{max-width:75ch}
+nav{margin-top:1rem}
+nav ul{display:flex;flex-wrap:wrap;gap:.45rem .8rem;list-style:none;padding:0;margin:0}
+nav a{display:inline-block;color:#fff;padding:.35rem .2rem;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.toolbar button{background:#fff;color:#123b5d;border-color:#fff}
+main{padding:1.5rem 0 3rem}
+.intro{padding:1.2rem;background:var(--panel);border-left:6px solid var(--brand2);border-radius:.5rem}
+h2{font-size:1.65rem;line-height:1.25;margin:2.2rem 0 .7rem}
+h3{font-size:1.2rem;line-height:1.35;margin:1.35rem 0 .35rem}
+p,ul,ol{max-width:var(--measure)}
+li{padding-left:.15rem;margin:.22rem 0}
+section{scroll-margin-top:1rem}
+.chapter{padding:1rem 1.1rem;margin:1.2rem 0;border:1px solid var(--border);border-radius:.65rem}
+.chapter>h2{margin-top:.25rem}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.card{border:1px solid var(--border);border-radius:.5rem;padding:1rem;background:var(--panel)}
+.card h3{margin-top:0}
+.callout{border:2px solid var(--brand2);padding:1rem;border-radius:.5rem;background:var(--panel);margin:1rem 0}
+.searchbox{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.searchbox label{width:100%;font-weight:700}
+input[type=search],input[type=text],textarea{width:100%;max-width:42rem;padding:.7rem;border:2px solid var(--border);border-radius:.4rem;background:var(--bg);color:var(--text);min-height:48px}
+textarea{min-height:130px}
+.searchbox input{flex:1 1 260px;width:auto}
+.status{min-height:1.6em;color:var(--muted)}
+.contact{font-weight:700}
+details{border:1px solid var(--border);border-radius:.4rem;padding:.65rem .85rem;margin:.65rem 0;background:var(--panel)}
+summary{font-weight:700;cursor:pointer}
+.small{font-size:.9rem;color:var(--muted)}
+footer{background:var(--panel);border-top:3px solid var(--border);padding:1.4rem 0}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.header-inner{padding:1rem 0}.toolbar button{flex:1 1 42%}nav ul{gap:.35rem .65rem}.chapter{padding:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{header{background:#fff;color:#000;border:0}nav,.toolbar,.searchbox,footer .toplink{display:none!important}body{font-size:12pt;color:#000;background:#fff}.chapter{break-inside:avoid;border:0;padding:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+<header>
+ <div class="header-inner">
+  <p class="kicker">Universidade de Sorocaba · Curso de Terapia Ocupacional · Projeto Integrador 2026</p>
+  <h1>Acessibilidade na Vida Universitária</h1>
+  <p>Guia de direitos, recursos e apoios para estudantes da UNISO. Informação, autonomia e participação.</p>
+  <nav aria-label="Navegação principal"><ul>
+   <li><a href="#apresentacao">Apresentação</a></li><li><a href="#cap1">Capítulo 1</a></li>
+   <li><a href="#cap2">Capítulo 2</a></li><li><a href="#cap3">Capítulo 3</a></li>
+   <li><a href="#cap4">Capítulo 4</a></li><li><a href="#cap5">Capítulo 5</a></li>
+   <li><a href="#cap6">Capítulo 6</a></li>
+  </ul></nav>
+  <div class="toolbar" role="group" aria-label="Ferramentas de acessibilidade">
+   <button type="button" id="fontDown" aria-label="Diminuir tamanho do texto">A− Texto</button>
+   <button type="button" id="fontUp" aria-label="Aumentar tamanho do texto">A+ Texto</button>
+   <button type="button" id="contrast" aria-pressed="false">Ativar alto contraste</button>
+   <button type="button" id="read">Iniciar leitura</button>
+   <button type="button" id="pauseRead" disabled>Pausar leitura</button>
+   <button type="button" id="resumeRead" disabled>Retomar leitura</button>
+   <button type="button" id="stopRead" disabled>Parar leitura</button>
+   <span id="readStatus" class="status" role="status" aria-live="polite">Leitura não iniciada.</span>
+  </div>
+ </div>
+</header>
+<main id="conteudo" class="container" tabindex="-1">
+ <section id="apresentacao" class="intro" aria-labelledby="intro-title">
+  <h2 id="intro-title">Bem-vindo à acessibilidade universitária!</h2>
+  <p>A vida universitária é feita de aprendizado, descobertas, convivência e novas experiências. Cada estudante vivencia essa trajetória de uma maneira, e algumas pessoas podem encontrar barreiras que dificultam sua participação nas atividades acadêmicas e no cotidiano da universidade.</p>
+  <p>Este guia ajuda você a conhecer seus direitos, identificar possíveis barreiras e encontrar informações sobre recursos e apoios relacionados à acessibilidade na Universidade de Sorocaba (UNISO).</p>
+  <p>Você encontrará orientações sobre o Núcleo de Acessibilidade, possibilidades de apoio, legislação, estratégias para facilitar a rotina acadêmica e contribuições da Terapia Ocupacional.</p>
+  <p><strong>Acessibilidade é participação!</strong> Toda pessoa deve ter a oportunidade de aprender, conviver e participar da vida universitária com respeito, autonomia e dignidade.</p>
+ </section>
+
+ <div class="searchbox" role="search">
+  <label for="siteSearch">Buscar neste guia</label>
+  <input id="siteSearch" type="search" placeholder="Digite um tema, serviço, lei ou contato">
+  <button id="clearSearch" type="button">Limpar busca</button>
+ </div>
+ <p id="searchStatus" class="status" role="status" aria-live="polite"></p>
+
+ <section id="cap1" class="chapter searchable">
+  <h2>1. Acessibilidade no ambiente universitário</h2>
+  <h3>O que é acessibilidade?</h3>
+  <p>Acessibilidade é garantir que todas as pessoas possam utilizar espaços, serviços e informações e participar de atividades com segurança, autonomia e igualdade de oportunidades.</p>
+  <ul><li><strong>Circular:</strong> acessar salas de aula, bibliotecas, laboratórios e demais espaços.</li><li><strong>Aprender:</strong> acompanhar aulas, utilizar materiais e realizar avaliações.</li><li><strong>Comunicar-se:</strong> receber e compartilhar informações de maneira acessível.</li><li><strong>Participar:</strong> integrar atividades, eventos, projetos e momentos de convivência.</li><li><strong>Ter autonomia:</strong> realizar atividades com o menor número possível de barreiras.</li></ul>
+  <div class="callout"><strong>Acessibilidade não é só rampa!</strong> Também envolve comunicação, materiais de estudo, tecnologias, atitudes, estratégias de ensino e respeito às necessidades de cada estudante.</div>
+  <h3>Barreiras no ambiente universitário</h3>
+  <p>Barreiras são obstáculos que podem dificultar ou impedir o acesso aos espaços, às informações e às atividades universitárias. Nem sempre são visíveis.</p>
+  <div class="cardgrid">
+   <article class="card"><h3>Barreiras físicas e arquitetônicas</h3><p>Dificultam a circulação e o acesso: ausência de rampas ou elevadores, banheiros sem acessibilidade, corredores com obstáculos e mobiliário inadequado.</p></article>
+   <article class="card"><h3>Barreiras na comunicação</h3><p>Dificultam o acesso às informações: vídeos sem legendas, ausência de audiodescrição, falta de recursos de comunicação acessível e formatos inacessíveis.</p></article>
+   <article class="card"><h3>Barreiras pedagógicas</h3><p>Dificultam o ensino e a aprendizagem: materiais inacessíveis, avaliações sem adaptações, aulas que não consideram diferentes formas de aprendizagem e falta de recursos.</p></article>
+   <article class="card"><h3>Barreiras digitais</h3><p>Impedem ou dificultam o uso de tecnologia: sites incompatíveis com leitores de tela, imagens sem descrição, documentos mal estruturados e pouco contraste.</p></article>
+   <article class="card"><h3>Barreiras atitudinais</h3><p>Relacionam-se ao preconceito e à falta de respeito: tratar a pessoa com deficiência como incapaz, ignorar suas opiniões, fazer comentários preconceituosos ou oferecer ajuda sem respeitar sua autonomia.</p></article>
+  </div>
+  <p><strong>Eliminar barreiras é responsabilidade de todos.</strong></p>
+ </section>
+
+ <section id="cap2" class="chapter searchable">
+  <h2>2. Conheça seus direitos</h2>
+  <h3>Direito à educação inclusiva</h3>
+  <p>A educação inclusiva garante às pessoas com deficiência oportunidades de acesso, permanência, aprendizagem e participação no ensino superior, sem discriminação.</p>
+  <ul><li><strong>Acesso:</strong> oportunidades de ingressar no ensino superior.</li><li><strong>Permanência:</strong> condições para continuar os estudos.</li><li><strong>Aprendizagem:</strong> acesso aos conteúdos e estratégias necessárias.</li><li><strong>Participação:</strong> fazer parte de aulas, avaliações e experiências universitárias.</li><li><strong>Acessibilidade:</strong> recursos e adaptações necessários para superar barreiras.</li></ul>
+  <p>Se encontrar dificuldades relacionadas à deficiência ou necessidade específica, procure o Núcleo de Acessibilidade da UNISO para apresentar sua situação e buscar orientação sobre os apoios possíveis.</p>
+  <h3>Lei Brasileira de Inclusão (LBI)</h3>
+  <p>A Lei nº 13.146/2015, também conhecida como Lei Brasileira de Inclusão ou Estatuto da Pessoa com Deficiência, assegura e promove os direitos das pessoas com deficiência em condições de igualdade e participação.</p>
+  <ul><li>Educação inclusiva em todos os níveis, incluindo o ensino superior.</li><li>Eliminação de barreiras nos espaços, informações e atividades.</li><li>Adaptações razoáveis para necessidades individuais.</li><li>Recursos de apoio e tecnologias assistivas.</li><li>Condições acessíveis para provas e atividades acadêmicas.</li></ul>
+  <p>As instituições privadas também devem cumprir as obrigações legais de inclusão e não podem cobrar valores adicionais pelas medidas previstas na lei.</p>
+  <h3>Direitos das pessoas com deficiência e TEA</h3>
+  <p>A Lei nº 12.764/2012 (Lei Berenice Piana) reconhece a pessoa com Transtorno do Espectro Autista (TEA) como pessoa com deficiência para todos os efeitos legais. Necessidades de apoio podem envolver comunicação e interação social, sensibilidade a sons e luzes, organização da rotina e adaptação a mudanças. Cada estudante é único.</p>
+  <h3>Estudantes com TDAH e transtornos de aprendizagem</h3>
+  <p>TDAH, dislexia e outros transtornos de aprendizagem podem trazer desafios para manter a atenção, organizar tarefas, realizar leituras e atividades escritas, acompanhar instruções e administrar o tempo em avaliações.</p>
+  <p>A Lei nº 14.254/2021 prevê acompanhamento integral na educação básica. No ensino superior, procure orientação institucional sobre possibilidades de apoio e adaptações.</p>
+  <h3>Estudantes gestantes e lactantes</h3>
+  <p>A Lei nº 6.202/1975 assegura à estudante gestante regime de exercícios domiciliares a partir do oitavo mês de gestação, durante três meses, mediante atestado médico. Em situações excepcionais, o período pode ser ampliado conforme recomendação médica.</p>
+  <p>A Lei nº 14.952/2024 incluiu na LDB previsão de regime escolar especial para mães estudantes lactantes, observadas as condições legais e a regulamentação aplicável.</p>
+  <p>Informe a instituição, procure orientação sobre procedimentos, apresente documentos solicitados e converse com o curso sobre avaliações, atividades práticas e estágios.</p>
+  <h3>Estudantes com condições específicas de saúde</h3>
+  <p>Internações, recuperação de cirurgias, tratamentos prolongados e outras condições clínicas podem dificultar temporariamente a frequência presencial. O Decreto-Lei nº 1.044/1969 e a Lei nº 14.952/2024 estabelecem possibilidades de atendimento acadêmico especial para estudantes que atendam aos requisitos legais.</p>
+  <p>Procure os canais institucionais, apresente a documentação médica solicitada e informe quais atividades estão sendo prejudicadas. A apresentação de atestado não significa abono automático de todas as faltas; cada situação deve ser analisada conforme a legislação e os procedimentos aplicáveis.</p>
+  <h3>Liberdade religiosa e vida acadêmica</h3>
+  <p>A Lei nº 13.796/2019 acrescentou o artigo 7º-A à LDB e prevê alternativas acadêmicas para estudantes que não podem participar de atividades em dias de guarda religiosa. Podem ser previstas outra data para prova, atividade alternativa ou outra forma de cumprimento. O estudante deve apresentar requerimento prévio e motivado, seguindo os procedimentos institucionais.</p>
+ </section>
+
+ <section id="cap3" class="chapter searchable">
+  <h2>3. Acessibilidade na UNISO</h2>
+  <h3>Núcleo de Acessibilidade da UNISO</h3>
+  <p>O Núcleo é o principal setor da UNISO para atendimento relacionado às necessidades de estudantes com deficiência ou transtornos de aprendizagem. Busca favorecer a participação na vida universitária, com orientação e recursos conforme as necessidades identificadas individualmente.</p>
+  <h3>Como solicitar apoio</h3>
+  <ol><li>Procurar o Núcleo pessoalmente, por telefone ou e-mail.</li><li>Realizar o cadastro e apresentar a documentação solicitada.</li><li>Apresentar o laudo médico, utilizado para auxiliar na identificação das necessidades e no acesso aos apoios disponíveis.</li><li>Participar da entrevista inicial para compreensão das necessidades no ambiente universitário.</li><li>Discutir a definição dos apoios e adaptações.</li><li>Quando necessário, o Núcleo faz mediação com professores, coordenadores e outros setores.</li></ol>
+  <h3>Apoios que podem ser solicitados</h3>
+  <ul><li>Orientação aos professores.</li><li>Adaptação de atividades e estratégias pedagógicas.</li><li>Adequação de equipamentos e mobiliário.</li><li>Oficinas de organização pessoal e técnicas de estudo.</li><li>Oficina de comunicação.</li><li>Recursos tecnológicos.</li><li>Apoio à participação nas atividades acadêmicas.</li><li>Mediação entre estudante, professores e outros setores.</li></ul>
+  <div class="callout"><strong>Quando procurar?</strong> Ao perceber dificuldades para acompanhar atividades, necessidade de adaptação em avaliações, recursos de acessibilidade, comunicação, mobiliário, organização da rotina ou participação no curso.</div>
+  <h3>Contatos do Núcleo de Acessibilidade</h3>
+  <ul><li><strong>Local:</strong> Cidade Universitária — térreo do Bloco A.</li><li><strong>Telefone:</strong> <a href="tel:+551521017130">(15) 2101-7130</a>.</li><li><strong>WhatsApp:</strong> <a href="https://wa.me/5515996736837">(15) 99673-6837</a>.</li><li><strong>E-mail:</strong> <a href="mailto:nucleodeacessibilidade@uniso.br">nucleodeacessibilidade@uniso.br</a>.</li><li><strong>Horário informado no guia:</strong> segunda a sexta-feira, das 8h às 17h.</li></ul>
+  <p class="small">Para acompanhamento individualizado, o guia informa a necessidade de cadastro, laudo médico comprobatório e entrevista inicial, conforme orientação do Núcleo.</p>
+  <h3>Outros canais de atendimento da UNISO</h3>
+  <ul><li><strong>Serviço de Atendimento ao Aluno (SAA):</strong> questões acadêmicas e administrativas. <a href="mailto:saa@uniso.br">saa@uniso.br</a>.</li><li><strong>Secretaria Acadêmica:</strong> vida acadêmica e procedimentos. <a href="mailto:secretaria.academica@uniso.br">secretaria.academica@uniso.br</a>.</li><li><strong>Ouvidoria:</strong> manifestações, sugestões e reclamações. <a href="mailto:ouvidoria@uniso.br">ouvidoria@uniso.br</a>.</li><li><strong>Central de Atendimento:</strong> dúvidas gerais. <a href="tel:+551521017000">(15) 2101-7000</a>.</li></ul>
+  <h3>Atendimento de Terapia Ocupacional da UNISO</h3>
+  <p>O guia informa que a UNISO oferece atendimento gratuito de Terapia Ocupacional aos estudantes, realizado por docente da área com participação de estudantes do curso. O atendimento pode apoiar organização da rotina e do tempo de estudo, adaptação às demandas universitárias, estratégias para participação e escuta das necessidades.</p>
+  <ul><li><strong>Local:</strong> Prédio de Apoio 2 — UNISO.</li><li><strong>Dia e período:</strong> quintas-feiras, à tarde.</li><li><strong>Telefone:</strong> <a href="tel:+551521017061">(15) 2101-7061</a>.</li><li><strong>Inscrição:</strong> <a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=cb2H2fGl40S7JeERq2_6E_wPm48YqNlJjCvFRfv6_9RUNFpQVjZNWk82RUROMFA3Rkg3Ulg2UzVQQy4u&route=shorturl">formulário de inscrição de Terapia Ocupacional</a>.</li></ul>
+  <h3>Acessibilidade física no campus</h3>
+  <p>O levantamento descrito no guia informa que os prédios são interligados por rampas e passarelas; há portas com largura mínima de 82 cm e banheiros adaptados; escadas com corrimãos, guarda-corpos, faixas contrastantes e fitas antiderrapantes; corrimãos com identificação em braile indicando início, final e andar; e rotas de fuga que incluem escadas e rampas.</p>
+  <p>Se encontrar barreira física ou dificuldade de acesso, comunique o Núcleo de Acessibilidade. As condições de circulação, conservação e uso dos espaços precisam ser observadas continuamente.</p>
+  <h3>Acolhimento e apoio psicológico</h3>
+  <p>O guia apresenta o plantão psicológico das Clínicas Integradas de Saúde — Clínica-Escola de Psicologia. É um atendimento pontual de escuta e acolhimento, sem agendamento prévio, sigiloso, para estudantes maiores de 18 anos de todos os cursos, exceto Psicologia.</p>
+  <ul><li><strong>Local:</strong> Cidade Universitária — térreo do Bloco A.</li><li><strong>Telefone:</strong> <a href="tel:+5515981832797">(15) 98183-2797</a>.</li></ul>
+  <h3>Outros serviços e projetos citados no guia</h3>
+  <details><summary>Clínica de Nutrição</summary><p>Avaliação nutricional, avaliação da composição corporal por bioimpedância, cardápios personalizados e educação nutricional. Público: comunidade de Sorocaba e região. Local: Cidade Universitária, térreo do Bloco A. Contato: <a href="tel:+5515997793290">(15) 99779-3290</a>. Horário informado: segunda a sexta, das 13h às 17h.</p></details>
+  <details><summary>Clínica de Odontologia</summary><p>Atendimentos em diferentes áreas da odontologia. A maior parte dos tratamentos é gratuita; alguns procedimentos podem envolver custos de materiais e laboratório. Local: Cidade Universitária, Prédio de Apoio 4. Telefones: <a href="tel:+551521017071">(15) 2101-7071</a> e WhatsApp <a href="https://wa.me/5515997424978">(15) 99742-4978</a>. Horário informado: segunda a sexta-feira.</p></details>
+  <details><summary>Farmácia Comunitária Vital Brazil</summary><p>Orientações sobre uso, armazenamento e descarte de medicamentos, programas de acesso e educação em saúde; fornecimento gratuito conforme disponibilidade e critérios. Local: Rua Dr. Seme Stefano, nº 13, Jardim Vergueiro, Sorocaba. Instagram: <a href="https://www.instagram.com/fcvbsorocaba/">@fcvbsorocaba</a>. Horários informados: segundas e quintas, senhas às 8h e atendimento às 8h30; terças e quartas, senhas às 13h e atendimento às 13h30.</p></details>
+  <details><summary>Projeto Doce Cuidado</summary><p>Atendimento para pacientes com diabetes ou possíveis diabéticos: acompanhamento, orientações a pacientes, familiares e cuidadores, apoio ao controle e prevenção. Realizado por estudantes de Enfermagem, Nutrição, Terapia Ocupacional e Odontologia. Local: Laboratório de Enfermagem, Bloco D — sala 207. Horário: 14h às 17h. <a href="https://docs.google.com/forms/d/e/1FAIpQLSenKQo_xbIKk1Rb_Y8UdYA87zU7FEFeXgEnd4zUOkQP4rDgOw/viewform">Formulário de agendamento</a>.</p></details>
+  <details><summary>UNISO Run</summary><p>Projeto de corrida de rua com prática individualizada e orientações técnicas. Público: comunidade interna da UNISO. Local: Cidade Universitária Professor Aldo Vannucchi. Horários informados: segundas e quartas, às 7h e às 17h. <a href="https://chat.whatsapp.com/LAV0O1Jkveb5b727A3HGBo">Informações pelo grupo de WhatsApp</a>.</p></details>
+  <details><summary>Projeto Luz e Beleza</summary><p>Projeto de fototerapia estética do curso de Estética e Cosmética, com avaliação técnica, tratamentos e acompanhamento. Local: Laboratório de Estética, Bloco D. Vagas limitadas; consulte <a href="https://www.instagram.com/estetica_uniso/">Instagram do curso</a> para informações sobre inscrições.</p></details>
+  <details><summary>Academia-Escola UNISO</summary><p>Exercícios resistidos e aeróbios e planejamento de treino. Gratuita para estudantes, colaboradores e docentes. Horário informado: segunda a sexta, das 7h às 19h. Local: 4º andar do Bloco B. Há regras de participação. <a href="https://uniso.br/esporte/#item-4">Consulte as regras</a> e <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbgIPC-Rc-qayoiGHhx6iIX20NY44LOKebvG4imKKih2VQ7g/viewform">formulário de inscrição</a>.</p></details>
+  <details><summary>Aulas de Beach Tennis</summary><p>Aulas e equipamentos para estudantes, docentes e colaboradores da UNISO e do Colégio Dom. Segundas, quartas e sextas, das 16h às 19h, em horários de uma hora. Local: quadra de areia ao lado do Bloco D. Segundo o guia, não é necessário inscrição; basta comparecer, respeitando o limite de seis pessoas por horário.</p></details>
+  <h3>Permanência estudantil: bolsas e financiamentos</h3>
+  <p>A Bolsa Filantropia da Fundação Dom Aguirre oferece bolsas de 50% ou 100%, conforme critérios socioeconômicos descritos no levantamento. O guia informa renda de até 1,5 salário mínimo por pessoa para bolsa de 100% e até 3 salários mínimos por pessoa para bolsa de 50%. A UNISO também participa do PROUNI e FIES, conforme regras e processos seletivos. Confirme os critérios atualizados nos canais oficiais.</p>
+  <h3>Formação e participação acadêmica</h3>
+  <p><strong>PROBEX:</strong> Programa de Bolsas de Extensão. Telefone <a href="tel:+551521017072">(15) 2101-7072</a>, WhatsApp <a href="https://wa.me/5515981050588">(15) 98105-0588</a>, e-mail <a href="mailto:probex@uniso.br">probex@uniso.br</a>. Local: 2º andar do Prédio Administrativo.</p>
+  <p><strong>Iniciação Científica:</strong> PIBIC/CNPq, PROBIC, PROBITI e PROVIC. Telefone <a href="tel:+551521017005">(15) 2101-7005</a>, e-mail <a href="mailto:ic@uniso.br">ic@uniso.br</a>.</p>
+  <p class="small">Serviços, programas, horários, contatos e benefícios podem mudar e possuem critérios específicos. Confirme as informações diretamente com o setor responsável antes de se deslocar ou realizar inscrição.</p>
+ </section>
+
+ <section id="cap4" class="chapter searchable">
+  <h2>4. Acessibilidade e Terapia Ocupacional</h2>
+  <h3>Ocupações humanas</h3>
+  <p>O dia a dia universitário inclui estudar, trabalhar, alimentar-se, cuidar da saúde, descansar, deslocar-se e conviver. Na Terapia Ocupacional, essas atividades são chamadas de ocupações humanas.</p>
+  <ul><li><strong>Educação:</strong> aulas, estudos, provas, trabalhos e pesquisas.</li><li><strong>Autocuidado:</strong> alimentação, vestuário e higiene.</li><li><strong>Gerenciamento da saúde:</strong> consultas, tratamentos e organização de medicamentos.</li><li><strong>Descanso e sono:</strong> pausas e recuperação.</li><li><strong>Trabalho:</strong> conciliação das responsabilidades profissionais e estudos.</li><li><strong>Lazer e participação social:</strong> eventos, grupos, cultura e convivência.</li></ul>
+  <h3>Acessibilidade e cotidiano universitário</h3>
+  <p>Para participar com autonomia e segurança, o estudante precisa chegar ao campus, circular, acessar informações, utilizar serviços, acompanhar aulas e participar das atividades. Barreiras podem incluir espaços sem acesso adequado, falta de materiais acessíveis, dificuldade para compreender orientações, excesso de estímulos sensoriais, atividades sem adaptações e atitudes preconceituosas.</p>
+  <h3>Contribuições da Terapia Ocupacional</h3>
+  <ul><li>Identificação de barreiras à participação acadêmica.</li><li>Orientação sobre adaptações de ambientes e mobiliário.</li><li>Uso de recursos de tecnologia assistiva.</li><li>Organização da rotina de estudos e atividades diárias.</li><li>Estratégias para facilitar tarefas acadêmicas.</li><li>Orientações sobre descanso, conservação de energia e equilíbrio da rotina.</li><li>Incentivo à autonomia e à participação social e universitária.</li></ul>
+  <div class="callout">A inclusão não depende apenas de o estudante se adaptar à universidade. O ambiente e a organização das atividades também precisam considerar diferentes necessidades.</div>
+ </section>
+
+ <section id="cap5" class="chapter searchable">
+  <h2>5. Acessibilidade na prática</h2>
+  <h3>Recursos de acessibilidade</h3>
+  <div class="cardgrid">
+   <article class="card"><h3>Comunicação</h3><ul><li>Libras e interpretação em Libras.</li><li>Legendas e transcrição de áudio e vídeo.</li><li>Comunicação Aumentativa e Alternativa (CAA), quando necessária.</li><li>Linguagem clara e objetiva.</li></ul></article>
+   <article class="card"><h3>Leitura e informação</h3><ul><li>Textos digitais compatíveis com leitores de tela.</li><li>Materiais em fonte ampliada.</li><li>Documentos organizados e legíveis.</li><li>Descrição de imagens importantes.</li><li>Braille, quando necessário.</li></ul></article>
+   <article class="card"><h3>Tecnologia assistiva</h3><ul><li>Leitores e ampliadores de tela.</li><li>Reconhecimento de voz e conversão de texto em fala.</li><li>Teclados e dispositivos adaptados.</li><li>Aplicativos de comunicação e organização.</li></ul></article>
+   <article class="card"><h3>Acessibilidade física</h3><ul><li>Rampas, elevadores e rotas acessíveis.</li><li>Banheiros acessíveis.</li><li>Mobiliário adequado.</li><li>Espaços para circulação e uso com segurança e autonomia.</li></ul></article>
+  </div>
+  <p>Nem todos os recursos são necessários para todas as pessoas. A escolha depende das necessidades individuais e das atividades a realizar.</p>
+  <h3>Estratégias para facilitar a participação acadêmica</h3>
+  <h3>Para acompanhar as aulas</h3><ul><li>Solicite materiais em formatos acessíveis, quando necessário.</li><li>Utilize recursos de leitura, ampliação ou áudio.</li><li>Organize materiais por disciplina.</li><li>Converse com professores sobre dificuldades no acompanhamento das aulas.</li></ul>
+  <h3>Para organizar os estudos</h3><ul><li>Use agendas, calendários ou aplicativos para prazos e avaliações.</li><li>Divida trabalhos grandes em etapas menores.</li><li>Estabeleça prioridades conforme seu ritmo.</li><li>Faça pausas durante os estudos.</li></ul>
+  <h3>Para participar das atividades</h3><ul><li>Informe necessidades aos canais responsáveis.</li><li>Verifique antecipadamente as condições de acesso.</li><li>Peça orientação quando houver dificuldade para usar serviços ou recursos.</li><li>Procure apoio quando uma barreira impedir sua participação.</li></ul>
+  <h3>Para cuidar da rotina</h3><ul><li>Reserve momentos para alimentação, descanso e autocuidado.</li><li>Observe situações que tornam as atividades mais difíceis.</li><li>Identifique recursos e estratégias para realizar tarefas com autonomia.</li><li>Busque orientação quando precisar de adaptações.</li></ul>
+  <p><strong>Onde buscar ajuda?</strong> Consulte o <a href="#cap3">capítulo 3 — Acessibilidade na UNISO</a> para encontrar contatos, serviços e orientações sobre como solicitar atendimento.</p>
+ </section>
+
+ <section id="cap6" class="chapter searchable">
+  <h2>6. Sua experiência também importa!</h2>
+  <p>Cada estudante vivencia a universidade de uma maneira. Ouvir quem faz parte desse ambiente ajuda a compreender dificuldades do cotidiano acadêmico.</p>
+  <p>Você já enfrentou alguma barreira de acessibilidade na UNISO? Teve dificuldade para circular, acessar informações, acompanhar atividades ou utilizar algum serviço? Sua experiência pode ajudar a identificar situações que precisam de atenção e informações que podem ser aprimoradas neste guia.</p>
+  <p><strong>Sua opinião faz a diferença!</strong> As contribuições podem ajudar a identificar informações que precisam ser complementadas e orientar futuras atualizações do guia.</p>
+ </section>
+
+
+ <div class="callout"><h2>Encerramento</h2><p><strong>A universidade também é um espaço de todos!</strong> Uma universidade acessível reconhece diferenças, respeita direitos e busca oferecer condições para que todos participem da vida acadêmica.</p><p>Curso de Terapia Ocupacional — Universidade de Sorocaba (UNISO) · Projeto Integrador · 2026.</p></div>
+</main>
+<footer><div class="container"><p><strong>Acessibilidade se constrói com informação, respeito e participação.</strong></p><p><a class="toplink" href="#conteudo">Voltar ao início do conteúdo</a></p><p class="small">Portal demonstrativo em arquivo HTML único. Compatibilidade e recursos variam conforme navegador, sistema operacional e tecnologias assistivas instaladas.</p></div></footer>
+<script>
+(()=> {
+ const root=document.documentElement, body=document.body;
+ let size=18;
+ const status=document.getElementById('searchStatus');
+ const announce=(msg)=>{status.textContent=msg};
+ document.getElementById('fontUp').addEventListener('click',()=>{size=Math.min(30,size+2);root.style.setProperty('--base',size+'px');announce('Tamanho do texto: '+size+' pixels.')});
+ document.getElementById('fontDown').addEventListener('click',()=>{size=Math.max(14,size-2);root.style.setProperty('--base',size+'px');announce('Tamanho do texto: '+size+' pixels.')});
+ const contrast=document.getElementById('contrast');
+ contrast.addEventListener('click',()=>{const on=body.classList.toggle('contrast');contrast.setAttribute('aria-pressed',String(on));contrast.textContent=on?'Desativar alto contraste':'Ativar alto contraste';announce(on?'Alto contraste ativado.':'Alto contraste desativado.')});
+ const read=document.getElementById('read');
+ const pauseRead=document.getElementById('pauseRead');
+ const resumeRead=document.getElementById('resumeRead');
+ const stop=document.getElementById('stopRead');
+ const readStatus=document.getElementById('readStatus');
+ let speechChunks=[];
+ let speechIndex=0;
+ let speechRun=0;
+ let speechState='idle';
+ function updateSpeechControls(message){
+  read.textContent=speechState==='idle'?'Iniciar leitura':'Reiniciar leitura';
+  read.setAttribute('aria-pressed',String(speechState==='speaking'));
+  pauseRead.disabled=speechState!=='speaking';
+  resumeRead.disabled=speechState!=='paused';
+  stop.disabled=speechState==='idle';
+  if(message) readStatus.textContent=message;
+ }
+ function makeSpeechChunks(text){
+  const paragraphs=text.split(/\n+/).map(t=>t.trim()).filter(Boolean);
+  const chunks=[];
+  for(const paragraph of paragraphs){
+   let remaining=paragraph;
+   while(remaining.length>220){
+    let cut=remaining.lastIndexOf(' ',220);
+    if(cut<100) cut=220;
+    chunks.push(remaining.slice(0,cut).trim());
+    remaining=remaining.slice(cut).trim();
+   }
+   if(remaining) chunks.push(remaining);
+  }
+  return chunks;
+ }
+ function speakNext(run){
+  if(run!==speechRun || speechState!=='speaking') return;
+  if(speechIndex>=speechChunks.length){
+   speechState='idle';speechIndex=0;speechChunks=[];
+   updateSpeechControls('Leitura concluída.');return;
+  }
+  const utterance=new SpeechSynthesisUtterance(speechChunks[speechIndex]);
+  utterance.lang='pt-BR';utterance.rate=0.95;
+  utterance.onend=()=>{
+   if(run!==speechRun || speechState!=='speaking') return;
+   speechIndex++;speakNext(run);
+  };
+  utterance.onerror=(event)=>{
+   if(run!==speechRun) return;
+   if(event.error==='canceled' || event.error==='interrupted') return;
+   speechState='idle';updateSpeechControls('Não foi possível continuar a leitura. Você pode iniciar novamente.');
+  };
+  window.speechSynthesis.speak(utterance);
+ }
+ read.addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){
+   readStatus.textContent='Leitura em voz alta não é suportada neste navegador. Use um leitor de tela do dispositivo.';return;
+  }
+  speechRun++;window.speechSynthesis.cancel();
+  speechChunks=makeSpeechChunks(document.querySelector('main').innerText);
+  speechIndex=0;speechState='speaking';updateSpeechControls('Leitura iniciada.');speakNext(speechRun);
+ });
+ pauseRead.addEventListener('click',()=>{
+  if(speechState!=='speaking') return;
+  window.speechSynthesis.pause();speechState='paused';updateSpeechControls('Leitura pausada.');
+ });
+ resumeRead.addEventListener('click',()=>{
+  if(speechState!=='paused') return;
+  speechState='speaking';
+  updateSpeechControls('Leitura retomada.');
+  // No Android/Samsung, resume() pode não reiniciar a fala pausada.
+  // Reinicia o trecho atual para evitar que o botão não faça nada.
+  if(/Android/i.test(navigator.userAgent)){
+   speechRun++;
+   const run=speechRun;
+   window.speechSynthesis.cancel();
+   setTimeout(()=>speakNext(run),120);
+  }else{
+   window.speechSynthesis.resume();
+  }
+ });
+ stop.addEventListener('click',()=>{
+  speechRun++;if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speechState='idle';speechIndex=0;speechChunks=[];
+  updateSpeechControls('Leitura parada. Para ouvir novamente, selecione “Iniciar leitura”.');
+ });
+ updateSpeechControls('Leitura não iniciada.');
+ const search=document.getElementById('siteSearch');
+ const sections=[...document.querySelectorAll('.searchable')];
+ function doSearch(){
+  const q=search.value.trim().toLocaleLowerCase('pt-BR');let count=0;
+  sections.forEach(s=>{const match=!q||s.innerText.toLocaleLowerCase('pt-BR').includes(q);s.classList.toggle('hidden',!match);if(match)count++});
+  announce(q?count+' seção(ões) com resultados.':'Todas as seções estão visíveis.');
+ }
+ search.addEventListener('input',doSearch);
+ document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';doSearch();search.focus()});
+})();
+</script>
+</body>
+</html>
